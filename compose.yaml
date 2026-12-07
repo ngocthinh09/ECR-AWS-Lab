@@ -1,0 +1,28 @@
+services:
+  web:
+    image: ${OCR_WEB_IMAGE:-ocr-lab-web:local}
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      OCR_API_URL: http://api:8000
+    ports:
+      - "${OCR_BIND_ADDRESS:-127.0.0.1}:${OCR_WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    image: ${OCR_API_IMAGE:-ocr-lab-api:local}
+    build:
+      context: apps/api
+    healthcheck:
+      test:
+        - CMD
+        - .venv/bin/python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 25s

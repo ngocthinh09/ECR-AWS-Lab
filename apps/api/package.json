@@ -1,0 +1,8 @@
+{
+  "name": "@ocr-lab/api",
+  "private": true,
+  "scripts": {
+    "dev": "uv run --locked uvicorn app:app --reload --port 8000",
+    "check": "uv run --locked ruff check app.py"
+  }
+}

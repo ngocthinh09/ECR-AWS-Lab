@@ -1,0 +1,11 @@
+.git
+.aws
+.agents
+.codex
+**/node_modules
+**/.next
+**/.turbo
+**/.venv
+**/__pycache__
+**/*.tsbuildinfo
+**/.env*
