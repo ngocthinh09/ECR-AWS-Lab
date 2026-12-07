@@ -15,7 +15,7 @@ Open [localhost:3000](http://localhost:3000). Choose or drop a JPG, PNG, or WebP
 
 The backend runs at [127.0.0.1:8000](http://127.0.0.1:8000), with [API documentation](http://127.0.0.1:8000/docs) at `/docs`. Set `OCR_API_URL` if the backend runs elsewhere. The API returns text, coordinates, confidence scores, and OCR time in the same response. The app keeps no history of uploads or results.
 
-The recognizer uses PP-OCRv6 Medium with the English language setting. Confidence scores come from the model. Compare the result with the original image when accuracy matters.
+The recognizer uses PP-OCRv6 Small with the English language setting. Confidence scores come from the model. Compare the result with the original image when accuracy matters.
 
 ```bash
 pnpm check

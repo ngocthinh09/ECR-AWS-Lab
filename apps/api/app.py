@@ -32,7 +32,7 @@ def load_engine() -> RapidOCR:
     return RapidOCR(
         params={
             "Rec.ocr_version": OCRVersion.PPOCRV6,
-            "Rec.model_type": ModelType.MEDIUM,
+            "Rec.model_type": ModelType.SMALL,
             "Rec.lang_type": "en",
             "Rec.engine_type": EngineType.ONNXRUNTIME,
         }
