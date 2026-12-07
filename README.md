@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000) and select **Extract text** to try the sample receipt. You can also choose or drop a JPG, PNG, or WebP image. The API accepts one still image at a time, up to 10 MB and 16 megapixels. You can copy the extracted text or download it as a TXT file.
+Open [localhost:3000](http://localhost:3000). Choose or drop a JPG, PNG, or WebP image, or select **Use sample image** to load the sample receipt. Then select **Extract text**. The API accepts one still image at a time, up to 10 MB and 16 megapixels. You can copy the extracted text or download it as a TXT file.
 
 The backend runs at [127.0.0.1:8000](http://127.0.0.1:8000), with [API documentation](http://127.0.0.1:8000/docs) at `/docs`. Set `OCR_API_URL` if the backend runs elsewhere. The API returns text, coordinates, confidence scores, and OCR time in the same response. The app keeps no history of uploads or results.
 

@@ -54,7 +54,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
 .app-shell { max-width: 1184px; margin: auto; padding: 48px 32px 52px; }
 .intro { margin-bottom: 29px; }
 .intro h1 { margin: 0; font-size: clamp(34px, 5vw, 53px); line-height: 1.11; letter-spacing: -.064em; font-weight: 680; }
-.intro h1 span { color: var(--green); }
 .intro p { margin: 11px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
 
 .workspace { display: grid; grid-template-columns: 1.18fr 1fr; gap: 18px; }
@@ -108,6 +107,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline
   padding: 20px;
   background: #f0f2ed radial-gradient(#c9d3c8 1px, transparent 1px) 0 0 / 16px 16px;
 }
+.preview-empty { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.preview-empty h3 { margin: 8px 0 0; font-size: 16px; }
+.preview-empty p { margin: 0; color: var(--muted); font-size: 13px; }
 .image-frame { position: relative; width: max-content; max-width: 100%; line-height: 0; }
 .image-frame img {
   display: block;

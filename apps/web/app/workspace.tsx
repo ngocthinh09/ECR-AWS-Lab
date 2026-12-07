@@ -20,7 +20,7 @@ export default function OcrWorkspace() {
   const fileInput = useRef<HTMLInputElement>(null);
   const requestRef = useRef<AbortController | null>(null);
   const [file, setFile] = useState<File>();
-  const [preview, setPreview] = useState(SAMPLE_URL);
+  const [preview, setPreview] = useState<string>();
   const [result, setResult] = useState<OcrResult>();
   const [activeLine, setActiveLine] = useState<number>();
   const [showBoxes, setShowBoxes] = useState(true);
@@ -32,18 +32,13 @@ export default function OcrWorkspace() {
 
   useEffect(() => {
     return () => {
-      if (preview.startsWith("blob:")) URL.revokeObjectURL(preview);
+      if (preview?.startsWith("blob:")) URL.revokeObjectURL(preview);
     };
   }, [preview]);
 
   useEffect(() => () => requestRef.current?.abort(), []);
 
   function selectFile(selected?: File) {
-    requestRef.current?.abort();
-    requestRef.current = null;
-    setBusy(false);
-    setError("");
-
     if (selected) {
       if (!IMAGE_TYPES.includes(selected.type) && !IMAGE_EXTENSION.test(selected.name)) {
         setError("Choose a JPG, PNG, or WebP image.");
@@ -55,6 +50,10 @@ export default function OcrWorkspace() {
       }
     }
 
+    requestRef.current?.abort();
+    requestRef.current = null;
+    setBusy(false);
+    setError("");
     setFile(selected);
     setPreview(selected ? URL.createObjectURL(selected) : SAMPLE_URL);
     setResult(undefined);
@@ -73,7 +72,7 @@ export default function OcrWorkspace() {
   }
 
   async function recognize() {
-    if (requestRef.current) return;
+    if (!preview || requestRef.current) return;
     const controller = new AbortController();
     requestRef.current = controller;
     setBusy(true);
@@ -162,7 +161,7 @@ export default function OcrWorkspace() {
 
       <main className="app-shell">
         <section className="intro">
-          <h1>Extract text from images<span>.</span></h1>
+          <h1>Extract text from images</h1>
           <p>Extract English text from an image and compare each line with the original.</p>
         </section>
 
@@ -200,31 +199,39 @@ export default function OcrWorkspace() {
             </div>
 
             <div className="preview">
-              <div className="image-frame">
-                {/* Local previews can point to browser-owned blob URLs. */}
-                <img src={preview} alt={file ? `Preview of ${file.name}` : "Sample Maple Coffee receipt"} draggable={false} />
-                {showBoxes && result && result.lines.length > 0 && (
-                  <svg className="boxes" viewBox={`0 0 ${result.width} ${result.height}`} aria-hidden="true">
-                    {result.lines.map((line, index) => (
-                      <polygon
-                        key={index}
-                        points={line.box.map(([x, y]) => `${x},${y}`).join(" ")}
-                        className={index === activeLine ? "active" : ""}
-                        vectorEffect="non-scaling-stroke"
-                      />
-                    ))}
-                  </svg>
-                )}
-              </div>
+              {preview ? (
+                <div className="image-frame">
+                  {/* Local previews can point to browser-owned blob URLs. */}
+                  <img src={preview} alt={file ? `Preview of ${file.name}` : "Sample Maple Coffee receipt"} draggable={false} />
+                  {showBoxes && result && result.lines.length > 0 && (
+                    <svg className="boxes" viewBox={`0 0 ${result.width} ${result.height}`} aria-hidden="true">
+                      {result.lines.map((line, index) => (
+                        <polygon
+                          key={index}
+                          points={line.box.map(([x, y]) => `${x},${y}`).join(" ")}
+                          className={index === activeLine ? "active" : ""}
+                          vectorEffect="non-scaling-stroke"
+                        />
+                      ))}
+                    </svg>
+                  )}
+                </div>
+              ) : (
+                <div className="preview-empty">
+                  <span className="empty-icon"><ImagePlus size={27} strokeWidth={1.6} /></span>
+                  <h3>No image selected</h3>
+                  <p>Choose an image or drag it here.</p>
+                </div>
+              )}
               {dragging && <div className="drop-overlay"><ImagePlus size={30} /> Drop your image here</div>}
             </div>
 
             <div className="panel-footer image-footer">
               <div className="file-details">
                 <FileImage size={16} />
-                <span title={file?.name}>{file?.name || SAMPLE_NAME}</span>
+                <span title={file?.name}>{preview ? file?.name || SAMPLE_NAME : "JPG, PNG, WebP · Up to 10 MB"}</span>
               </div>
-              {file ? (
+              {preview !== SAMPLE_URL ? (
                 <button className="text-button" onClick={() => selectFile()} type="button">Use sample image</button>
               ) : <span className="format-note">JPG, PNG, WebP · Up to 10 MB</span>}
             </div>
@@ -264,7 +271,7 @@ export default function OcrWorkspace() {
                   {busy ? <LoaderCircle className="spin" size={27} /> : <ScanText size={27} strokeWidth={1.6} />}
                 </span>
                 <h3>{busy ? "Reading image…" : result ? "No text found" : "No text yet"}</h3>
-                <p>{busy ? "Your results will appear here." : result ? "Try a clearer image or one with larger text." : "Select Extract text to read the image."}</p>
+                <p>{busy ? "Your results will appear here." : result ? "Try a clearer image or one with larger text." : preview ? "Select Extract text to read the image." : "Select an image to get started."}</p>
               </div>
             )}
 
@@ -289,7 +296,7 @@ export default function OcrWorkspace() {
         {error && <p className="error-message" role="alert">{error}</p>}
         <div className="workspace-actions">
           <span className="upload-hint"><ImagePlus size={17} /> Drag and drop an image into the preview.</span>
-          <button className="button primary" type="button" onClick={recognize} disabled={busy}>
+          <button className="button primary" type="button" onClick={recognize} disabled={!preview || busy}>
             {busy ? <LoaderCircle className="spin" size={18} /> : <ScanLine size={18} />}
             {busy ? "Extracting…" : "Extract text"}
           </button>
