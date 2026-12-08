@@ -1,7 +1,8 @@
 #!/bin/bash
 
 export AWS_REGION=us-east-1
-export ECR=069295248521.dkr.ecr.us-east-1.amazonaws.com
+export ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
+export ECR="${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
 
 git status --short
 TAG=$(git rev-parse --short HEAD)
