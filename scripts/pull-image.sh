@@ -13,6 +13,7 @@ export ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
 export ECR="$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com"
 export OCR_WEB_IMAGE="$ECR/ocr-web:$TAG"
 export OCR_API_IMAGE="$ECR/ocr-api:$TAG"
+export OCR_BIND_ADDRESS="0.0.0.0"
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
