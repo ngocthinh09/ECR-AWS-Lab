@@ -1,3 +1,4 @@
+name: ocr-lab
 services:
   web:
     image: ${OCR_WEB_IMAGE:-ocr-lab-web:local}
